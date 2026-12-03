@@ -2,31 +2,31 @@ package com.example.mydatasiswa.repositori
 
 import com.example.mydatasiswa.apiservice.ServiceApiSiswa
 import com.example.mydatasiswa.modeldata.DataSiswa
-import retrofit2.Response
 
 interface RepositoryDataSiswa {
-    suspend fun getSiswa(): List<DataSiswa>
-    suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void>
-    suspend fun updateSiswa(id: Int, dataSiswa: DataSiswa): Response<Void>
-    suspend fun deleteSiswa(id: Int): Response<Void>
-    suspend fun getSiswaById(id: Int): DataSiswa
+    suspend fun getDataSiswa(): List<DataSiswa>
+    suspend fun postDataSiswa(dataSiswa: DataSiswa): retrofit2.Response<Void>
+    suspend fun getSatuSiswa(id: Int): DataSiswa
+    suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): retrofit2.Response<Void>
+    suspend fun hapusSatuSiswa(id: Int): retrofit2.Response<Void>
 }
 
 class JaringanRepositoryDataSiswa(
-    private val serviceApiSiswa: ServiceApiSiswa,
+    private val serviceApiSiswa: ServiceApiSiswa
 ) : RepositoryDataSiswa {
-    override suspend fun getSiswa(): List<DataSiswa> =
+
+    override suspend fun getDataSiswa(): List<DataSiswa> =
         serviceApiSiswa.getSiswa()
 
-    override suspend fun postDataSiswa(dataSiswa: DataSiswa): Response<Void> =
+    override suspend fun postDataSiswa(dataSiswa: DataSiswa): retrofit2.Response<Void> =
         serviceApiSiswa.postSiswa(dataSiswa)
 
-    override suspend fun updateSiswa(id: Int, dataSiswa: DataSiswa): Response<Void> =
-        serviceApiSiswa.updateSiswa(id, dataSiswa)
+    override suspend fun getSatuSiswa(id: Int): DataSiswa =
+        serviceApiSiswa.getSatuSiswa(id)
 
-    override suspend fun deleteSiswa(id: Int): Response<Void> =
-        serviceApiSiswa.deleteSiswa(id)
+    override suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): retrofit2.Response<Void> =
+        serviceApiSiswa.editSatuSiswa(id, dataSiswa)
 
-    override suspend fun getSiswaById(id: Int): DataSiswa =
-        serviceApiSiswa.getSiswaById(id)
+    override suspend fun hapusSatuSiswa(id: Int): retrofit2.Response<Void> =
+        serviceApiSiswa.hapusSatuSiswa(id)
 }
