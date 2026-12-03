@@ -11,21 +11,18 @@ import retrofit2.http.Query
 
 interface ServiceApiSiswa {
 
-    @GET("bacaTeman.php")
+    @GET("bacateman.php")
     suspend fun getSiswa(): List<DataSiswa>
 
     @POST("insertTM.php")
-    suspend fun postSiswa(@Body dataSiswa: DataSiswa): retrofit2.Response<Void>
+    suspend fun postSiswa(@Body dataSiswa: DataSiswa): Response<Void>
 
-    @GET("baca1Teman.php/{id}")
-    suspend fun getSatuSiswa(@Query("id") id: Int): DataSiswa
-
-    @PUT("editTM.php/{id}")
+    @PUT("editTM.php")
     suspend fun editSatuSiswa(
         @Query("id") id: Int,
         @Body dataSiswa: DataSiswa
-    ): retrofit2.Response<Void>
+    ): Response<Void>
 
-    @DELETE("deleteTM.php/{id}")
-    suspend fun hapusSatuSiswa(@Query("id") id: Int): retrofit2.Response<Void>
+    @DELETE("deleteTM.php")
+    suspend fun hapusSatuSiswa(@Query("id") id: Int): Response<Void>
 }
