@@ -7,28 +7,31 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.mydatasiswa.AplikasiSiswa
 
+fun CreationExtras.aplikasiDataSiswa(): AplikasiSiswa =
+    this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiSiswa
+
 object PenyediaViewModel {
     val Factory = viewModelFactory {
         initializer {
-            HomeViewModel(aplikasiSiswa().container.repositoryDataSiswa)
+            HomeViewModel(aplikasiDataSiswa().container.repositoryDataSiswa)
         }
+
         initializer {
-            EntryViewModel(aplikasiSiswa().container.repositoryDataSiswa)
+            EntryViewModel(aplikasiDataSiswa().container.repositoryDataSiswa)
         }
+
         initializer {
             DetailViewModel(
                 createSavedStateHandle(),
-                aplikasiSiswa().container.repositoryDataSiswa,
+                aplikasiDataSiswa().container.repositoryDataSiswa
             )
         }
+
         initializer {
             EditViewModel(
                 createSavedStateHandle(),
-                aplikasiSiswa().container.repositoryDataSiswa,
+                aplikasiDataSiswa().container.repositoryDataSiswa
             )
         }
     }
 }
-
-fun CreationExtras.aplikasiSiswa(): AplikasiSiswa =
-    (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as AplikasiSiswa)
