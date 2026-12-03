@@ -7,15 +7,19 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mydatasiswa.modeldata.DataSiswa
 import com.example.mydatasiswa.repositori.RepositoryDataSiswa
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 sealed interface StatusUiSiswa {
     data class Success(val siswa: List<DataSiswa>) : StatusUiSiswa
-    data class Error(val message: String = "Gagal Loading") : StatusUiSiswa
+    data class Error(val message: String = "Gagal memuat data siswa") : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
+class HomeViewModel(
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+
     var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
@@ -26,13 +30,13 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
     fun loadSiswa() {
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
+
             listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getSiswa())
+                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                e.printStackTrace()
-                val errMsg = e.localizedMessage ?: e.message ?: "Gagal Loading"
-                println("Error loading siswa: $errMsg")
-                StatusUiSiswa.Error(errMsg)
+                StatusUiSiswa.Error(e.localizedMessage ?: "Gagal memuat data siswa")
             }
         }
     }
@@ -40,11 +44,17 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
     fun deleteSiswa(id: Int) {
         viewModelScope.launch {
             try {
-                repositoryDataSiswa.deleteSiswa(id)
-                loadSiswa()
+                val response = repositoryDataSiswa.hapusSatuSiswa(id)
+
+                if (response.isSuccessful) {
+                    loadSiswa()
+                } else {
+                    println("Gagal menghapus data siswa: HTTP ${response.code()}")
+                }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                e.printStackTrace()
-                println("Error deleteSiswa: ${e.message}")
+                println("Gagal menghapus data siswa: ${e.localizedMessage}")
             }
         }
     }
