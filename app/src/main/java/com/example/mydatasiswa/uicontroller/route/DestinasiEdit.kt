@@ -3,7 +3,7 @@ package com.example.mydatasiswa.uicontroller.route
 import com.example.mydatasiswa.R
 
 object DestinasiEdit: DestinasiNavigasi {
-    override val route = "detail_siswa"
+    override val route = "edit_siswa"
 
     override val titleRes = R.string.edit_siswa
 
